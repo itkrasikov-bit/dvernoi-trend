@@ -2092,8 +2092,8 @@
 
         .home-hero-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
-            gap: clamp(32px, 4.8vw, 64px);
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            gap: clamp(28px, 3.2vw, 40px);
             align-items: center;
         }
 
@@ -2109,7 +2109,7 @@
         .home-hero-title {
             margin: 0 0 18px;
             color: var(--green-dark);
-            font-size: clamp(36px, 3.8vw, 52px);
+            font-size: clamp(36px, 3.8vw, 48px);
             font-weight: 800;
             line-height: 1.06;
             letter-spacing: -0.025em;
@@ -2174,14 +2174,24 @@
 
         .home-hero-slider {
             height: auto;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 16 / 10;
             border-radius: 22px;
             background: #d8d2c8;
             box-shadow: 0 28px 60px rgba(28, 38, 20, 0.16);
         }
 
+        .home-hero-slider .hero-slide {
+            background: #e6e0d6;
+        }
+
         .home-hero-slider .hero-slide img {
-            object-fit: cover;
+            object-fit: contain;
+        }
+
+        .home-hero-slider .hero-slide-bg {
+            opacity: 0.88;
+            filter: blur(40px) brightness(1.12) saturate(0.82);
+            transform: scale(1.35);
         }
 
         .home-hero-slider .hero-slide.has-caption::after {
@@ -2233,8 +2243,7 @@
         }
 
         @media (max-width: 1100px) {
-            .home-hero-grid { gap: 34px; }
-            .home-hero-title { font-size: clamp(34px, 4vw, 46px); }
+            .home-hero-title { font-size: clamp(32px, 3.8vw, 42px); }
         }
 
         @media (max-width: 900px) {
@@ -2386,7 +2395,7 @@
                                 <div class="hero-slide has-caption fit-cover pos-center">
                                     <div class="hero-slide-bg" style="background-image: url('images/slider/slide-4.jpg')"></div>
                                     <img src="images/slider/slide-4.jpg" alt="Прихожая с дверью скрытого монтажа" width="1800" height="960">
-                                    <div class="hero-card-caption"><strong>Доставка и монтаж</strong><span>Краснодар и край, гарантия до 5 лет</span></div>
+                                    <div class="hero-card-caption"><strong>Двери скрытого монтажа</strong><span>Краснодар и край, гарантия до 5 лет</span></div>
                                 </div>
                                 <div class="hero-slide has-caption fit-cover pos-center-low mobile-cover">
                                     <div class="hero-slide-bg" style="background-image: url('images/slider/slide-2.jpg')"></div>
@@ -2401,9 +2410,10 @@
                                     <div class="hero-slide-bg" style="background-image: url('images/slider/slide-3.jpg')"></div>
                                     <img src="images/slider/slide-3.jpg" alt="Купи дверь, не выходя из дома" width="1800" height="960" loading="lazy">
                                 </div>
-                                <div class="hero-slide fit-cover pos-center-top">
+                                <div class="hero-slide has-caption fit-cover pos-center-top">
                                     <div class="hero-slide-bg" style="background-image: url('images/slider/slide-5.jpg')"></div>
                                     <img src="images/slider/slide-5.jpg" alt="Доставка дверей: Крым, Краснодарский край, Ростовская область" width="1800" height="960" loading="lazy">
+                                    <div class="hero-card-caption"><strong>Доставка и монтаж</strong><span>Краснодар и край, гарантия до 5 лет</span></div>
                                 </div>
                             </div>
                             <button class="hero-arrow prev" onclick="moveSlide(-1)" aria-label="Предыдущий слайд">&#10094;</button>
