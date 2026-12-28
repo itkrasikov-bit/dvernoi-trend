@@ -2407,20 +2407,20 @@
                                 </div>
                                 <div class="hero-slide has-caption fit-cover pos-center-low mobile-cover">
                                     <div class="hero-slide-bg" style="background-image: url('images/slider/slide-2.jpg')"></div>
-                                    <img src="images/slider/slide-2.jpg" alt="Входная дверь с терморазрывом для частного дома" width="1800" height="960" loading="lazy">
+                                    <img src="images/slider/slide-2.jpg" alt="Входная дверь с терморазрывом для частного дома" width="1800" height="960">
                                     <div class="hero-card-caption"><strong>Двери с терморазрывом</strong><span>Краснодар и край</span></div>
                                 </div>
                                 <div class="hero-slide fit-cover pos-center">
                                     <div class="hero-slide-bg" style="background-image: url('images/slider/slide-1.jpg')"></div>
-                                    <img src="images/slider/slide-1.jpg" alt="Акция «1 + 1 = 3» на двери" width="1800" height="960" loading="lazy">
+                                    <img src="images/slider/slide-1.jpg" alt="Акция «1 + 1 = 3» на двери" width="1800" height="960">
                                 </div>
                                 <div class="hero-slide fit-cover pos-left-top">
                                     <div class="hero-slide-bg" style="background-image: url('images/slider/slide-3.jpg')"></div>
-                                    <img src="images/slider/slide-3.jpg" alt="Купи дверь, не выходя из дома" width="1800" height="960" loading="lazy">
+                                    <img src="images/slider/slide-3.jpg" alt="Купи дверь, не выходя из дома" width="1800" height="960">
                                 </div>
                                 <div class="hero-slide has-caption fit-cover pos-center-top">
                                     <div class="hero-slide-bg" style="background-image: url('images/slider/slide-5.jpg')"></div>
-                                    <img src="images/slider/slide-5.jpg" alt="Доставка дверей: Крым, Краснодарский край, Ростовская область" width="1800" height="960" loading="lazy">
+                                    <img src="images/slider/slide-5.jpg" alt="Доставка дверей: Крым, Краснодарский край, Ростовская область" width="1800" height="960">
                                     <div class="hero-card-caption"><strong>Доставка и монтаж</strong><span>Краснодар и край</span></div>
                                 </div>
                             </div>
@@ -4146,7 +4146,7 @@
                 const src = siteImageUrl('slider', s.image, s.imageVersion);
                 return '<div class="' + classes.join(' ') + '">' +
                     '<div class="hero-slide-bg" style="background-image: url(\'' + src + '\')"></div>' +
-                    '<img src="' + src + '" alt="' + escHtml(s.alt || '') + '" width="1800" height="960"' + (i > 0 ? ' loading="lazy"' : '') + '>' +
+                    '<img src="' + src + '" alt="' + escHtml(s.alt || '') + '" width="1800" height="960">' +
                     (s.caption ? '<div class="hero-card-caption"><strong>' + escHtml(s.caption) + '</strong><span>' + escHtml(heroCardSubtitle()) + '</span></div>' : '') +
                 '</div>';
             }).join('');
@@ -4892,6 +4892,32 @@ case 'review':
             }
         }
 
+        function isMobilePortraitSlider() {
+            return window.matchMedia('(max-width: 600px) and (orientation: portrait)').matches ||
+                window.matchMedia('(max-width: 900px) and (orientation: portrait) and (hover: none) and (pointer: coarse)').matches;
+        }
+
+        function syncSliderAspect() {
+            const slider = document.querySelector('.home-hero-slider');
+            const track = document.getElementById('sliderTrack');
+            if (!slider || !track) return;
+            if (!isMobilePortraitSlider()) {
+                slider.style.removeProperty('aspect-ratio');
+                return;
+            }
+            const slide = track.children[currentSlide];
+            const img = slide && slide.querySelector('img');
+            if (!img) return;
+            const index = currentSlide;
+            const apply = function() {
+                if (currentSlide !== index || !isMobilePortraitSlider()) return;
+                if (!img.naturalWidth || !img.naturalHeight) return;
+                slider.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+            };
+            if (img.complete && img.naturalWidth) apply();
+            else img.addEventListener('load', apply, { once: true });
+        }
+
         function goToSlide(index) {
             const track = document.getElementById('sliderTrack');
             if (!track) return;
@@ -4902,6 +4928,7 @@ case 'review':
             dots.forEach(function(d, i) {
                 d.classList.toggle('active', i === currentSlide);
             });
+            syncSliderAspect();
         }
 
         function moveSlide(step) {
@@ -4918,6 +4945,7 @@ case 'review':
 
         function restartSliderTimer() {
             stopSliderTimer();
+            if (isMobilePortraitSlider()) return;
             sliderTimer = setInterval(function() {
                 goToSlide(currentSlide + 1);
             }, 5000);
@@ -4929,7 +4957,19 @@ case 'review':
         // Initialize slider when the home page is visible
         document.addEventListener('DOMContentLoaded', function() {
             renderSliderDots();
+            syncSliderAspect();
             restartSliderTimer();
+        });
+
+        window.addEventListener('resize', function() {
+            syncSliderAspect();
+            restartSliderTimer();
+        });
+        window.addEventListener('orientationchange', function() {
+            setTimeout(function() {
+                syncSliderAspect();
+                restartSliderTimer();
+            }, 150);
         });
     </script>
 
